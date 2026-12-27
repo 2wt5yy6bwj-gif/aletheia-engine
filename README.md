@@ -2,57 +2,58 @@
 
 # Aletheia Engine
 
-**AI publishing, with editorial accountability built in.**
+**Autonomous Knowledge Discovery & Trusted AI Publishing Infrastructure**
 
-Rights-aware content intake · multi-stage editorial review · translation fidelity · cost control
+Autonomy × Trust × Economics
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Run the example](#quick-start)
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Benchmarks](docs/benchmarks.md)
 
 </div>
 
-[Operations dashboard concept](examples/operations.html) · download or open locally in a browser.
+How can AI continuously discover, evaluate, translate and publish knowledge under explicit rights, quality and resource constraints?
 
-Illustrative data; the production dashboard is not included.
+Born from an independent philosophy and psychoanalysis reading platform, Aletheia explores an auditable, operator-controlled knowledge supply chain: from scheduled discovery of external academic resources to deterministic publication decisions.
 
-## Why Aletheia?
+## Engineering foundations
 
-Generating text is easy. Publishing trustworthy material is harder.
+| Layer | Production architecture | Public release |
+|---|---|---|
+| Discovery | Scheduled source discovery, candidate screening, deduplication, full-text extraction | Collector SDK planned |
+| Intelligence | Multi-stage editorial review, translation and independent fidelity review across model providers | Extracted validators; orchestration planned |
+| Governance | Rights verification, full-text/digest/metadata routing, audience isolation, fail-closed publication | Reference policy |
+| Integrity | Ordered unit IDs, citations, footnotes, terminology and evidence-grounded arbitration | Extracted translation validators |
+| Economics | Integer micro-unit accounting, budget reservations, release, quotas and provider circuit breakers | Database meter and reference cost/reliability policy |
+| Operations | Stage diagnostics, scheduled jobs, provider health and human intervention | Extracted diagnostics and synthetic dashboard |
 
-Aletheia began as an independent philosophy and psychoanalysis reading platform. Its editorial infrastructure treats AI output as a proposal, then checks rights, structure, translation fidelity and publication authority separately.
+The production design uses DeepSeek, Groq and Cloudflare Workers AI alongside Workers, Pages, D1 and scheduled execution. The public repository is a curated source release: production adapters, persistent orchestration and private deployment are separate.
 
-This repository shares selected implementation components and a standalone reference policy inspired by that system. The live platform, production credentials and private data remain separate.
-
-## The core ideas
-
-| Concern | Design |
-| --- | --- |
-| Copyright and provenance | Route verified eligible works to full text; route restricted sources to digest or metadata. |
-| Multi-stage review | Keep model decisions separate from publication authorization. |
-| Translation fidelity | Validate ordered unit IDs, preserved references and footnotes; require grounded evidence for arbitration. |
-| Budget-aware execution | Track usage in integer micro-units and separately meter database reads and statements. |
-| Provider resilience | Isolate transient model failures and suspend failing routes; keep explicit operator controls. |
-| Operations visibility | Separate stages, reasons and provider health for human intervention. |
+## Knowledge lifecycle
 
 ```mermaid
 flowchart TD
-    A[Content discovery] --> B{Rights and source verification}
-    B -->|Verified eligible| C[Full text extraction]
-    B -->|Digest-only| D[Editorial digest]
-    B -->|Unknown| E[Metadata only]
-    C --> F[Editorial review]
-    F --> G[Translation]
-    G --> H[Independent fidelity review]
-    H --> I{Deterministic publication gates}
-    I -->|Pass| J[Publish]
-    I -->|Hold| K[Human review]
-    L[Budget and provider health] -. controls .-> F
-    L -. controls .-> G
-    L -. controls .-> H
+ A[External knowledge sources] --> B[Autonomous discovery and screening]
+ B --> C{Rights verification}
+ C -->|Eligible| D[Structured full text]
+ C -->|Restricted| E[Digest or metadata]
+ D --> F[Editorial review]
+ F --> G[Translation]
+ G --> H[Independent fidelity review]
+ H --> I{Deterministic publication gates}
+ I -->|Pass| J[Publish]
+ I -->|Hold| K[Human review]
+ L[Budget and provider health] -.-> B
+ L -.-> F
+ L -.-> G
+ L -.-> H
 ```
+
+## Why these patterns matter
+
+Discovery creates candidates, not publication authority. Independent review separates model judgment from execution. Structural validation and grounded arbitration protect translation integrity. Budget accounting and failure isolation make sustained automation economically tractable.
 
 ## Quick start
 
-Requires Node.js 20+. Zero runtime dependencies; no API key required.
+Node.js 20+, zero runtime dependencies, no API key required.
 
 ```sh
 git clone https://github.com/2wt5yy6bwj-gif/aletheia-engine.git
@@ -61,26 +62,25 @@ npm test
 npm run demo
 ```
 
-The example uses synthetic content and illustrative pricing. It demonstrates the workflow decisions without calling models or publishing online.
+The offline example uses synthetic content and illustrative pricing; it neither calls models nor publishes online.
 
-## Explore the code
+[Operations dashboard concept](examples/operations.html) — download and open locally; illustrative data.
 
-- [Translation integrity](src/translation.mjs): extracted validators, semantic verdict shape and evidence-grounded arbitration.
-- [Database metering](src/database-meter.mjs): extracted D1-compatible collector instrumentation.
-- [Reference policy](src/reference-policy.mjs): standalone examples for content routing, fail-closed gates, cost estimates and circuit-breaker state.
-- [Diagnostics](src/diagnostics.mjs): extracted reason classification for operator action.
-- [Architecture](docs/architecture.md): how these patterns fit into the larger editorial infrastructure.
+## Explore the implementation
 
-## Project scope
+- [Translation integrity](src/translation.mjs)
+- [Database metering](src/database-meter.mjs)
+- [Reference policy](src/reference-policy.mjs)
+- [Diagnostics](src/diagnostics.mjs)
 
-This is a curated source release, not a packaged copy of the private Aletheia website or its deployment. Independent model adapters, persistent job orchestration and the production operations dashboard are described as architecture, not shipped as working services in this edition.
+## What's next
 
-## License
+v0.2 Foundation: collector SDK and runnable workflow. v0.3 Adaptive Intelligence: model routing. v0.4 Knowledge Network: semantic discovery and relationships. v0.5 Self-observing Infrastructure: diagnostics and recovery. v1.0: modular knowledge engine.
 
-[MIT](LICENSE)
+See the [roadmap](ROADMAP.md) and [benchmark protocol](docs/benchmarks.md). These are planned milestones, not shipped capabilities.
 
 ## Contribute
 
-Ideas, focused improvements, and reproducible issues are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+[Contribution guide](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-If you find these patterns useful for your own editorial or knowledge infrastructure, consider starring the repository.
+If these engineering patterns are useful for your own AI knowledge infrastructure, consider starring the project.

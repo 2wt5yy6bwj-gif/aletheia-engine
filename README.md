@@ -16,14 +16,14 @@ Born from an independent philosophy and psychoanalysis reading platform, Alethei
 
 ## Engineering foundations
 
-| Layer | Production architecture | Public release |
+| Layer | Production architecture | Production engineering capability |
 |---|---|---|
-| Discovery | Scheduled source discovery, candidate screening, deduplication, full-text extraction | Collector SDK planned |
-| Intelligence | Multi-stage editorial review, translation and independent fidelity review across model providers | Extracted validators; orchestration planned |
-| Governance | Rights verification, full-text/digest/metadata routing, audience isolation, fail-closed publication | Reference policy |
-| Integrity | Ordered unit IDs, citations, footnotes, terminology and evidence-grounded arbitration | Extracted translation validators |
-| Economics | Integer micro-unit accounting, budget reservations, release, quotas and provider circuit breakers | Database meter and reference cost/reliability policy |
-| Operations | Stage diagnostics, scheduled jobs, provider health and human intervention | Extracted diagnostics and synthetic dashboard |
+| Discovery | Scheduled source discovery, candidate screening, deduplication, full-text extraction | Autonomous collection workflow implemented |
+| Intelligence | Multi-stage editorial review, translation and independent fidelity review across model providers | Multi-stage model collaboration implemented |
+| Governance | Rights verification, full-text/digest/metadata routing, audience isolation, fail-closed publication | Rule-driven governance implemented |
+| Integrity | Ordered unit IDs, citations, footnotes, terminology and evidence-grounded arbitration | Multi-layer integrity checks implemented |
+| Economics | Integer micro-unit accounting, budget reservations, release, quotas and provider circuit breakers | Fine-grained resource governance implemented |
+| Operations | Stage diagnostics, scheduled jobs, provider health and human intervention | Automated operations mechanisms implemented |
 
 The production design uses DeepSeek, Groq and Cloudflare Workers AI alongside Workers, Pages, D1 and scheduled execution. The public repository is a curated source release: production adapters, persistent orchestration and private deployment are separate.
 
@@ -46,6 +46,10 @@ flowchart TD
  L -.-> G
  L -.-> H
 ```
+
+## Efficiency by design
+
+Scheduled discovery, edge execution, staged filtering, budget-aware scheduling and failure isolation are designed to reduce redundant processing and unnecessary model calls. Public-release performance will be quantified through reproducible benchmarks.
 
 ## Why these patterns matter
 

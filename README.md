@@ -6,17 +6,17 @@
 
 Autonomy × Trust × Economics
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md)
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Benchmark protocol](docs/benchmarks.md)
 
 </div>
 
-How can AI continuously discover, evaluate, translate and publish knowledge under explicit rights, quality and resource constraints?
+How can AI continuously, autonomously, reliably and economically discover and publish knowledge?
 
-Born from an independent philosophy and psychoanalysis reading platform, Aletheia explores an auditable, operator-controlled knowledge supply chain: from scheduled discovery of external academic resources to deterministic publication decisions.
+Born from an independent philosophy and psychoanalysis reading platform, Aletheia explores a complete knowledge supply chain: autonomous discovery of external knowledge, academic resource screening, rights verification, multi-model review, cross-language translation and automated publication.
 
-## Engineering foundations
+## Six-layer engineering architecture
 
-| Layer | Production architecture | Production engineering capability |
+| Layer | Production architecture | Implementation status |
 |---|---|---|
 | Discovery | Scheduled source discovery, candidate screening, deduplication, full-text extraction | Autonomous collection workflow implemented |
 | Intelligence | Multi-stage editorial review, translation and independent fidelity review across model providers | Multi-stage model collaboration implemented |
@@ -51,9 +51,19 @@ flowchart TD
 
 Scheduled discovery, edge execution, staged filtering, budget-aware scheduling and failure isolation are designed to reduce redundant processing and unnecessary model calls. Public-release performance will be quantified through reproducible benchmarks.
 
-## Why these patterns matter
+## Core design
 
-Discovery creates candidates, not publication authority. Independent review separates model judgment from execution. Structural validation and grounded arbitration protect translation integrity. Budget accounting and failure isolation make sustained automation economically tractable.
+**Autonomous knowledge discovery**: continuously discover external academic resources and route candidates through topic screening, deduplication, full-text retrieval and rights verification.
+
+**Multi-model collaboration**: separate editorial judgment, translation and independent review, assigning explicit responsibilities to each model.
+
+**Deterministic governance**: models propose judgments; independent rules determine publication eligibility. Unknown rights or failed checks lead to restricted routes or human review.
+
+**Semantic fidelity**: validate paragraph units, citations and footnotes; semantic arbitration requires evidence traceable to the source.
+
+**Economic governance**: manage budgets in integer micro-units, combining reservations, releases, quotas and failure isolation to support sustained automation.
+
+**Operational observability**: support human intervention through stage status, reason classification and model health.
 
 ## Quick start
 

@@ -6,7 +6,7 @@
 
 Autonomy × Trust × Economics
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Benchmarks](docs/benchmarks.md)
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md)
 
 </div>
 
@@ -76,12 +76,6 @@ The offline example uses synthetic content and illustrative pricing; it neither 
 - [Database metering](src/database-meter.mjs)
 - [Reference policy](src/reference-policy.mjs)
 - [Diagnostics](src/diagnostics.mjs)
-
-## What's next
-
-v0.2 Foundation: collector SDK and runnable workflow. v0.3 Adaptive Intelligence: model routing. v0.4 Knowledge Network: semantic discovery and relationships. v0.5 Self-observing Infrastructure: diagnostics and recovery. v1.0: modular knowledge engine.
-
-See the [roadmap](ROADMAP.md) and [benchmark protocol](docs/benchmarks.md). These are planned milestones, not shipped capabilities.
 
 ## Contribute
 

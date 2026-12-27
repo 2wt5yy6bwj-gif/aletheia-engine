@@ -4,7 +4,7 @@
 
 自主性 × 可信性 × 经济性
 
-[English](README.md) · [架构](docs/architecture.md) · [路线图](ROADMAP.md) · [基准测试规范](docs/benchmarks.md)
+[English](README.md) · [架构](docs/architecture.md) · [基准测试规范](docs/benchmarks.md)
 
 如何让 AI 持续、自主、可信且低成本地完成知识发现与出版？
 
@@ -62,18 +62,6 @@ npm run demo
 - [数据库计量](src/database-meter.mjs)
 - [参考治理规则](src/reference-policy.mjs)
 - [运营诊断](src/diagnostics.mjs)
-
-## 下一阶段
-
-| 版本规划 | 技术方向 |
-|---|---|
-| V0.2 | Collector SDK、独立工作流与交互实验台 |
-| V0.3 | 自适应模型路由与智能调度 |
-| V0.4 | 自主知识网络、语义去重与知识关联 |
-| V0.5 | 自主诊断、任务重放与恢复 |
-| V1.0 | 通用模块化知识工程框架 |
-
-以上为规划，详见[路线图](ROADMAP.md)及[基准测试规范](docs/benchmarks.md)。
 
 [贡献指南](CONTRIBUTING.md) · [MIT 协议](LICENSE)
 

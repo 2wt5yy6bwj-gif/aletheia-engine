@@ -1,0 +1,15 @@
+{
+  "name": "aletheia-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference components for cost-aware, rights-gated AI publishing",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

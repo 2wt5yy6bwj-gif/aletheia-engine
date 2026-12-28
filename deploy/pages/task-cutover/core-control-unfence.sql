@@ -1,0 +1,6 @@
+DROP TRIGGER IF EXISTS task_control_fence_ai_v2_quota_insert;
+DROP TRIGGER IF EXISTS task_control_fence_ai_v2_quota_update;
+DROP TRIGGER IF EXISTS task_control_fence_ai_v2_quota_delete;
+DROP TRIGGER IF EXISTS task_control_fence_ai_ops_scheduler_insert;
+DROP TRIGGER IF EXISTS task_control_fence_ai_ops_scheduler_update;
+DROP TRIGGER IF EXISTS task_control_fence_ai_ops_scheduler_delete;

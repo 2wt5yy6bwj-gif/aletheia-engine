@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>站长工作台 · ALETHEIA</title>
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/admin-workspaces.css">
+<script src="/assets/account-theme.js"></script>
+<script defer src="/assets/studio.js"></script>
+<script defer src="/assets/admin-overview.js"></script>
+<script defer src="/assets/admin-workspaces.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">跳到正文</a>
+<header class="masthead"><div><a href="/" class="brand">ALETHEIA</a><a href="/studio/club">长桌管理</a><a href="/club/desire" id="studio-desire-link" hidden>进入专区</a><a href="/">返回网站</a><button id="logout" type="button" hidden>退出登录</button></div></header>
+<main id="mainContent" tabindex="-1">
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="sign-in" hidden>
+    <h1>站长工作台</h1>
+    <p id="studio-login-destination" hidden>登录后将进入「欲望与亲密」专区。</p>
+    <form id="login-form">
+      <label>站长密码<input type="password" name="password" autocomplete="current-password" required maxlength="256"></label>
+      <button class="primary" type="submit">登录</button>
+    </form>
+  </section>
+  <section id="studio" class="admin-shell" hidden>
+    <div class="admin-heading"><div><p class="admin-kicker">ALETHEIA / STUDIO</p><h1>站长工作台</h1><p>管理原创文章、专区章节及会员阅读权限。</p></div><a class="admin-button" hidden data-pages-only href="/studio/library">进入资源管理台</a></div>
+    <div class="admin-grid"><nav class="admin-nav" aria-label="管理导航"><a href="#admin-overview" data-admin-tab="admin-overview"><span>总览</span><small>工作台</small></a><a href="#admin-writing" data-admin-tab="admin-writing"><span>文章写作</span><small>草稿与发布</small></a><a href="#admin-access" data-admin-tab="admin-access"><span>会员管理</span><small>账户与权限</small></a><a href="#admin-desire" data-admin-tab="admin-desire"><span>专区章节</span><small>章节编辑</small></a></nav><div class="admin-panels">
+    <section id="admin-overview" class="admin-panel"><h2>运营总览</h2><div hidden data-pages-only><p id="admin-overview-status" role="status">等待运营数据。</p><div id="admin-overview-data"></div></div><h3>文章状态</h3><div class="admin-stats"><a class="admin-stat" href="#admin-writing" data-admin-tab="admin-writing" data-admin-filter=""><span>全部文章</span><strong id="admin-count-total">—</strong></a><a class="admin-stat" href="#admin-writing" data-admin-tab="admin-writing" data-admin-filter="published"><span>已发布</span><strong id="admin-count-published">—</strong></a><a class="admin-stat" href="#admin-writing" data-admin-tab="admin-writing" data-admin-filter="draft"><span>未发布草稿</span><strong id="admin-count-draft">—</strong></a><a class="admin-stat" href="#admin-writing" data-admin-tab="admin-writing" data-admin-filter="changes"><span>待发布修改</span><strong id="admin-count-changes">—</strong></a></div><div class="admin-shortcuts"><a class="admin-button" href="#admin-writing" data-admin-tab="admin-writing" data-admin-create>＋ 新建文章</a><a class="admin-button" href="#admin-writing" data-admin-tab="admin-writing">管理原创文章</a><a class="admin-button" href="#admin-access" data-admin-tab="admin-access">会员管理</a><a class="admin-button" href="#admin-desire" data-admin-tab="admin-desire">编辑专区章节</a><a class="admin-button" hidden data-pages-only href="/studio/library">管理馆藏与自动出版</a></div><p class="hint">普通文献的自动采集、隔离及抽检在资源管理台处理。</p></section>
+    <section id="admin-access" class="admin-panel">
+      <div class="admin-panel-heading"><h2>会员管理</h2><button type="button" id="member-refresh">刷新</button></div>
+      <p class="hint">账户与空间权限独立。请核实成年资格，再授予成人专区或长桌权限。</p>
+      <div id="member-stats" class="admin-stats" aria-label="会员统计"></div>
+      <form id="desire-access-form" class="admin-filter">
+        <label>搜索会员<input name="handle" type="search" maxlength="40" autocomplete="off" placeholder="账号或昵称"></label>
+        <label class="check"><input name="pending" type="checkbox"> 仅待审核</label>
+        <button type="submit">搜索</button>
+        <p id="desire-access-status" role="status"></p>
+      </form>
+      <div id="member-list" class="member-list" aria-label="会员列表"></div>
+      <button type="button" id="member-more" hidden>下一页</button>
+      <section id="member-detail" hidden aria-labelledby="member-detail-title">
+        <h3 id="member-detail-title" tabindex="-1"></h3><p id="member-detail-meta"></p>
+        <div class="actions" id="member-controls"></div>
+        <h4>权限申请</h4><div id="member-requests"></div><h4>近期权限记录</h4><ul id="member-audit" class="admin-records"></ul>
+      </section>
+    </section>
+    <section id="admin-desire" class="admin-panel"><h2>专区章节</h2><details id="desire-editor">
+      <summary>编辑成人专区</summary>
+      <form id="desire-editor-form">
+        <label>章节<select name="slug"></select></label>
+        <div hidden data-pages-only class="actions">
+          <button type="button" id="desire-new">＋ 新建章节</button>
+          <button type="button" id="desire-delete">删除章节</button>
+        </div>
+        <fieldset disabled aria-describedby="desire-editor-hint">
+          <legend>章节内容</legend>
+          <p class="hint" id="desire-editor-hint">段落间留空行。小标题用「## 」，术语用「- 术语 | 解释」，参考链接用「@ 标题 | https://网址」。</p>
+          <label>标题<input name="title" required maxlength="100"></label>
+          <div class="actions"><button type="submit" value="save" formnovalidate>保存标题与草稿</button></div>
+          <p class="hint">可先保存标题，稍后补写导读和正文；发布时三项均须完整。</p>
+          <label>导读<textarea name="summary" required maxlength="500" rows="2"></textarea></label>
+          <label>正文<textarea name="body" required maxlength="30000" rows="12"></textarea></label>
+          <div class="actions">
+            <button type="submit" value="save" formnovalidate>保存草稿</button>
+            <button type="submit" value="publish" class="primary">发布章节</button>
+          </div>
+        </fieldset>
+        <p id="desire-editor-status" role="status"></p>
+      </form>
+    </details></section>
+    <section id="admin-writing" class="admin-panel"><div class="admin-panel-heading"><h2>文章写作</h2><button type="button" class="primary" id="new-article">＋ 新建文章</button></div>
+    <div class="workspace">
+      <aside aria-labelledby="articles-heading">
+        <h2 id="articles-heading">文章</h2>
+        <label class="list-filter">查找文章<input type="search" id="filter" placeholder="输入标题"></label>
+        <label class="list-filter">发布状态<select id="admin-article-filter"><option value="">全部状态</option><option value="draft">未发布草稿</option><option value="published">已发布</option><option value="changes">待发布修改</option></select></label>
+        <ul id="article-list"></ul>
+      </aside>
+      <form id="editor" hidden>
+        <h2 id="editor-heading" tabindex="-1">编辑文章</h2>
+        <p id="article-status"></p>
+        <details id="article-history" hidden>
+          <summary>历史版本与恢复</summary>
+          <p>恢复会生成新的草稿版本，不会直接覆盖已经发布的正文。请预览后再重新发布。</p>
+          <ul id="article-history-list"></ul>
+        </details>
+        <label>标题<input name="title" required maxlength="180"></label>
+        <div class="fields">
+          <label>署名<input name="thinker" maxlength="100"></label>
+          <label>时间或类型<input name="era" maxlength="100" placeholder="例如：虚构场景"></label>
+          <label>阅读时长<input name="readTime" maxlength="40" placeholder="例如：约 4 分钟"></label>
+          <label>难度<select name="difficulty"><option>入门</option><option>进阶</option><option>研读</option></select></label>
+        </div>
+        <label>分区<select name="module">
+          <option value="psychoanalysis">经典与当代精神分析</option>
+          <option value="classical">古希腊与古典哲学</option>
+          <option value="idealism">理性主义与德国古典</option>
+          <option value="existentialism">存在主义与现象学</option>
+          <option value="poststructural">后结构与批判理论</option>
+          <option value="eastern">东方哲学与跨文化视野</option>
+        </select></label>
+        <label class="check"><input type="checkbox" name="inSeries"> 同时收入「精神分析与日常生活」</label>
+        <div class="fields">
+          <label>文章版式<select name="template">
+            <option value="essay">专题随笔</option><option value="classic">经典原典</option>
+            <option value="paper">学术论文</option><option value="visual">视觉长文</option>
+          </select></label>
+          <button type="button" id="classify-article">根据正文建议分区</button>
+        </div>
+        <p class="hint" id="classify-status" role="status">分类仅提供规则建议，发布前仍需人工确认。</p>
+        <label>摘要<textarea name="summary" rows="2" maxlength="500"></textarea></label>
+        <label>正文 <span class="hint" id="body-hint">可直接粘贴文字。小标题用「## 」开头，段落间留空行。</span>
+          <textarea name="body" rows="11" maxlength="100000" aria-describedby="body-hint"></textarea>
+        </label>
+        <label>标签 <span class="hint">用顿号分开</span><input name="tags" maxlength="400"></label>
+        <details>
+          <summary>版本、译文与来源（选填）</summary>
+          <p class="hint">引用外部全文时，必须填写权利依据。正文中的“## ”会自动生成章节目录；“@ 文献名|https://…”可添加参考文献。</p>
+          <label>原作标题<input name="originalTitle" maxlength="180"></label>
+          <label>版本与出版信息<input name="edition" maxlength="250"></label>
+          <label>译者或校订人<input name="translator" maxlength="150"></label>
+          <label>原文或许可出处<input type="url" name="sourceUrl" maxlength="1500" placeholder="https://"></label>
+          <label>版权与转载依据<textarea name="sourceRights" rows="3" maxlength="500" placeholder="例如：作者原创，或明确的开放许可与署名要求"></textarea></label>
+        </details>
+        <fieldset><legend>相关阅读</legend>
+          <div id="chosen"></div>
+          <div class="related-picker"><label>选择已发布文章<select id="related-options"></select></label><button id="add-related" type="button">添加</button></div>
+        </fieldset>
+        <label hidden data-pages-only>创作经验归属 <span class="hint">选填创作者的俱乐部账号。发布未公开的文章时生效，每篇只记一次。</span>
+          <input name="creditHandle" maxlength="24" autocomplete="off" autocapitalize="none">
+        </label>
+        <div class="actions">
+          <button type="submit" value="save">保存草稿</button>
+          <button type="submit" value="preview">手机预览</button>
+          <button class="primary" type="submit" value="publish">发布</button>
+          <button class="withdraw" type="submit" value="withdraw" formnovalidate hidden>撤回</button>
+        </div>
+        <p id="save-message" role="status" aria-live="polite"></p>
+      </form>
+    </div></section></div></div>
+  </section>
+</main>
+<dialog id="preview-dialog" aria-labelledby="preview-title">
+  <div class="preview-bar"><h2 id="preview-title">手机预览</h2><button id="close-preview" type="button" autofocus>关闭预览</button></div>
+  <iframe id="preview-frame" title="文章手机版阅读器"></iframe>
+</dialog>
+</body>
+</html>
+
+

@@ -1,0 +1,116 @@
+/* ALETHEIA material system v1 — public surfaces only; loaded last.
+   No viewport-fixed overlay, blend mode, animated filters, or JS. */
+@layer aletheia.tokens {
+:root.material-page {
+  --material-paper: #e5dccb;
+  --material-panel: #eae0d0;
+  --material-tint: #ded3c0;
+  --material-ink: #342e27;
+  --material-muted: #625449;
+  --material-rule: #c3b5a1;
+  --material-grain:url("/assets/material/grain-v2.png");
+  --material-tile: url("/assets/material/paper-fiber-v1.jpg");
+  --material-paper-image: var(--material-grain),linear-gradient(rgb(241 232 217 / 70%),rgb(241 232 217 / 70%)),var(--material-tile);
+  --material-panel-image: var(--material-grain),linear-gradient(rgb(247 239 224 / 76%),rgb(247 239 224 / 76%)),var(--material-tile);
+  --material-tint-image: var(--material-grain),linear-gradient(rgb(230 217 195 / 68%),rgb(230 217 195 / 68%)),var(--material-tile);
+}
+}
+/* Override legacy texture defaults even outside the token layer. */
+:root.material-page {--mobile-grain:none;--profile-grain:none;}
+
+:root.material-page:not(.dark) {
+  color-scheme: light;
+  --gallery-paper:var(--material-paper);
+  --gallery-panel:var(--material-panel);
+  --gallery-tint:var(--material-tint);
+  --gallery-rule:var(--material-rule);
+  --gallery-ink:var(--material-ink);
+  --gallery-muted:var(--material-muted);
+  --paper:var(--material-paper);
+  --ink:var(--material-ink);
+  --muted:var(--material-muted);
+  --line:var(--material-rule);
+  background-color:var(--material-paper);
+}
+:root.material-page body::before {display:none;}
+:root.material-page:not(.dark) body {
+  --paper:var(--material-paper);
+  --ink:var(--material-ink);
+  --muted:var(--material-muted);
+  --line:var(--material-rule);
+  background-color:var(--material-paper);
+  background-image:var(--material-paper-image);
+  background-repeat:repeat;
+  background-size:128px 128px,auto,250px 322.5px;
+  background-attachment:scroll;
+  color:var(--material-ink);
+}
+:root.material-page:not(.dark) body .site-header,
+:root.material-page:not(.dark) body .masthead,
+:root.material-page:not(.dark) body #mobileMenu {
+  background-color:var(--material-paper);
+  background-image:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  border-color:var(--material-rule);
+}
+:root.material-page:not(.dark) body .site-entry-copy,
+:root.material-page:not(.dark) body .story-dialogue .story-panel,
+:root.material-page:not(.dark) body #readerModal > :first-child,
+:root.material-page:not(.dark) body #readerScrollContainer,
+:root.material-page:not(.dark) body #sideDrawer {
+  background-color:var(--material-panel);
+  background-image:var(--material-panel-image);
+  background-repeat:repeat;
+  background-size:128px 128px,auto,250px 322.5px;
+}
+:root.material-page:not(.dark) body[data-page="home"] .story-ice .story-copy,
+:root.material-page:not(.dark) body[data-page] > footer {
+  background-color:var(--material-tint);
+  background-image:var(--material-tint-image);
+  background-repeat:repeat;
+  background-size:128px 128px,auto,250px 322.5px;
+}
+:root.material-page:not(.dark) body .reader-toolbar {
+  background-color:var(--material-panel);
+  border-color:var(--material-rule);
+}
+:root.material-page:not(.dark) body :is(.club-origin,.library-provenance,.profile-section) {
+  border-color:var(--material-rule);
+}
+:root.material-page:not(.dark) body :is(.publication:not([data-theme="club"]):not([data-theme="everyday"])) {
+  --publication-panel:var(--material-panel);
+}
+@media(max-width:760px){
+  :root.material-page:not(.dark) body[data-page="home"] .story-copy {
+    background-color:var(--material-panel);
+    background-image:var(--material-panel-image);
+    background-repeat:repeat;
+    background-size:128px 128px,auto,250px 322.5px;
+  }
+  :root.material-page:not(.dark) body[data-page="home"] .story-ice .story-copy {
+    background-color:var(--material-tint);
+    background-image:var(--material-tint-image);
+  }
+}
+/* Keep dark-mode palette and image presentation from the original site.
+   Remove only previous SVG texture and fixed overlay. */
+:root.material-page.dark {--mobile-grain:none;--profile-grain:none;}
+:root.material-page.dark body[data-page="home"] .story-dialogue .story-panel {background-image:none;}
+@media(forced-colors:active){
+  :root.material-page {
+    --material-paper:Canvas;--material-panel:Canvas;--material-tint:Canvas;
+    --material-ink:CanvasText;--material-muted:CanvasText;--material-rule:CanvasText;
+    --material-paper-image:none;--material-panel-image:none;--material-tint-image:none;
+  }
+}
+
+/* Let mobile stories sit directly on the shared paper surface. */
+@media (max-width: 760px) {
+  :root.material-page:not(.dark) body[data-page="home"] .story-copy,
+  :root.material-page:not(.dark) body[data-page="home"] .story-ice .story-copy,
+  :root.material-page:not(.dark) body[data-page="home"] .story-dialogue .story-panel {
+    background-color: transparent;
+    background-image: none;
+  }
+}

@@ -1,3 +1,5 @@
-# Aletheia Engine — initial source release
+# Aletheia Engine
 
-Selected source validators and database metering, plus standalone reference policies, sample output, bilingual documentation, and tests. Designed to communicate the architectural patterns of an independent AI editorial platform.
+This release candidate incorporates production engine modules for scheduled discovery, source and license verification, model review, fidelity checks, deterministic publishing, and cost and operational controls.
+
+See the [migration inventory](docs/migration.csv), [deployment guide](docs/deployment.md), [API reference](docs/api.md) and [benchmark protocol](docs/benchmarks.md) for technical scope and reproduction.

@@ -1,0 +1,14 @@
+{
+  "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+  "title": "本地兼容性样本",
+  "thinker": "测试作者",
+  "era": "现代",
+  "readTime": "3 分钟",
+  "summary": "用于验证历史馆藏的兼容性。",
+  "difficulty": "入门",
+  "module": "psychoanalysis",
+  "template": "classic",
+  "tags": ["阅读"],
+  "related": [],
+  "sections": [{"heading": "第一章", "body": "这是一段仅用于自动化测试的原创文字。"}]
+}

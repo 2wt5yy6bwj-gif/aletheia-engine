@@ -1,15 +1,28 @@
 {
   "name": "aletheia-engine",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
-  "description": "Reference components for cost-aware, rights-gated AI publishing",
+  "description": "Autonomous knowledge discovery and rights-gated AI publishing infrastructure",
   "scripts": {
-    "test": "node --test",
-    "demo": "node examples/demo.mjs"
+    "test": "npm run build && node --test test/*.test.mjs tests/*.test.mjs",
+    "demo": "node examples/demo.mjs",
+    "build": "node scripts/build-engine.mjs",
+    "test:integration": "node scripts/test-integration.mjs",
+    "demo:engine": "node --test tests/active-discovery.test.mjs tests/multisource.test.mjs tests/semantic-classic.test.mjs",
+    "benchmark": "node benchmarks/run.mjs",
+    "benchmark:discovery": "node benchmarks/run.mjs discovery",
+    "benchmark:governance": "node benchmarks/run.mjs governance",
+    "benchmark:fidelity": "node benchmarks/run.mjs fidelity",
+    "benchmark:economics": "node benchmarks/run.mjs economics",
+    "benchmark:reliability": "node benchmarks/run.mjs reliability",
+    "benchmark:e2e": "node benchmarks/run.mjs e2e"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
 }

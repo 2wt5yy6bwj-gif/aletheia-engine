@@ -1,0 +1,58 @@
+{
+  "env": {
+    "production": {
+      "vars": {
+        "AI_V2_RED_FALLBACK": "false",
+        "AI_LEGACY_SHARED_BUDGET": "true",
+        "AI_TASK_CONTROL_DB": "true",
+        "AI_TASK_LEGACY_DB": "true",
+        "AI_COLLECTOR_PROFILE": "production",
+        "AI_V2_EDITORIAL_PROVIDER": "gemini"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_id": "00000000-0000-4000-8000-000000000001",
+          "database_name": "fixture-db",
+          "migrations_dir": "deploy/pages/migrations"
+        },
+        {
+          "binding": "TASK_DB",
+          "database_id": "00000000-0000-4000-8000-000000000002",
+          "database_name": "fixture-task_db",
+          "migrations_dir": "deploy/pages/task-migrations"
+        },
+        {
+          "binding": "BUDGET_DB",
+          "database_id": "00000000-0000-4000-8000-000000000003",
+          "database_name": "fixture-budget_db",
+          "migrations_dir": "deploy/pages/migrations"
+        }
+      ]
+    },
+    "preview": {
+      "vars": {
+        "AI_V2_RED_FALLBACK": "false",
+        "AI_LEGACY_SHARED_BUDGET": "true",
+        "AI_TASK_CONTROL_DB": "false",
+        "AI_TASK_LEGACY_DB": "false",
+        "AI_COLLECTOR_PROFILE": "preview",
+        "AI_V2_EDITORIAL_PROVIDER": "gemini"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_id": "00000000-0000-4000-8000-000000000004",
+          "database_name": "fixture-db",
+          "migrations_dir": "deploy/pages/migrations"
+        },
+        {
+          "binding": "BUDGET_DB",
+          "database_id": "00000000-0000-4000-8000-000000000005",
+          "database_name": "fixture-budget_db",
+          "migrations_dir": "deploy/pages/migrations"
+        }
+      ]
+    }
+  }
+}

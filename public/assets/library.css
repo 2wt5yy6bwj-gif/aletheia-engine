@@ -1,0 +1,14 @@
+.library-page { max-width: 50rem; margin: 2rem auto; padding: 0 1rem 4rem; }
+.library-page a { text-decoration: underline; text-underline-offset: .2em; }
+.library-page h2 { margin-block: 1.5rem .5rem; }
+.library-page label { margin-block: .75rem; }
+.library-page input[type="checkbox"] { width: auto; }
+.library-page li { margin-block: .7rem; }
+.library-page nav a { margin-inline-end: 1rem; }
+.library-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; }
+.library-provenance { font-size: .95rem; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
+.library-provenance dt { font-weight: 600; }
+.library-provenance dd { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.library-text { font-size: 1.12rem; line-height: 1.85; }
+.library-text p { white-space: pre-line; overflow-wrap: anywhere; }
+.library-results { padding-inline-start: 1.25rem; }

@@ -1,0 +1,21 @@
+{
+  "name": "aletheia-engine",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "00000000-0000-4000-8000-000000000010",
+      "database_name": "aletheia-engine-local",
+      "migrations_dir": "deploy/pages/migrations"
+    }
+  ],
+  "vars": {
+    "AI_COLLECTOR_ENABLED": "false",
+    "AI_V2_PAID_VERIFIED": "false",
+    "AI_V2_FREE_VERIFIED": "false",
+    "AI_V2_PUBLISH": "false",
+    "AI_V2_DIGEST_PUBLISH": "false",
+    "AI_PIPELINE_V2": "false"
+  }
+}

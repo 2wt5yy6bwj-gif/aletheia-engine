@@ -1,94 +1,48 @@
-<div align="center">
-
 # Aletheia Engine
 
 **Autonomous Knowledge Discovery & Trusted AI Publishing Infrastructure**
 
 Autonomy × Trust × Economics
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Benchmark protocol](docs/benchmarks.md)
+[简体中文](README.zh-CN.md)
 
-</div>
+## Production engine
 
-How can AI continuously, autonomously, reliably and economically discover and publish knowledge?
+Aletheia began as the publishing infrastructure for an independent philosophy and psychoanalysis reading platform. The engine includes persistent discovery and deduplication, source-bound JATS parsing, rights and audience routing, editorial review, translation and fidelity review, and deterministic publication.
 
-Born from an independent philosophy and psychoanalysis reading platform, Aletheia explores a complete knowledge supply chain: autonomous discovery of external knowledge, academic resource screening, rights verification, multi-model review, cross-language translation and automated publication.
+The release candidate includes the production Pages and Collector modules, D1 migrations and automated tests. Its standalone wiring uses fresh data and account-specific configuration supplied by the deployer. The original v0.1.0 reference components remain available under `src/`.
 
-## Six-layer engineering architecture
-
-| Layer | Production architecture | Implementation status |
-|---|---|---|
-| Discovery | Scheduled source discovery, candidate screening, deduplication, full-text extraction | Autonomous collection workflow implemented |
-| Intelligence | Multi-stage editorial review, translation and independent fidelity review across model providers | Multi-stage model collaboration implemented |
-| Governance | Rights verification, full-text/digest/metadata routing, audience isolation, fail-closed publication | Rule-driven governance implemented |
-| Integrity | Ordered unit IDs, citations, footnotes, terminology and evidence-grounded arbitration | Multi-layer integrity checks implemented |
-| Economics | Integer micro-unit accounting, budget reservations, release, quotas and provider circuit breakers | Fine-grained resource governance implemented |
-| Operations | Stage diagnostics, scheduled jobs, provider health and human intervention | Automated operations mechanisms implemented |
-
-The production design uses DeepSeek, Groq and Cloudflare Workers AI alongside Workers, Pages, D1 and scheduled execution. The public repository is a curated source release: production adapters, persistent orchestration and private deployment are separate.
-
-## Knowledge lifecycle
+## Architecture
 
 ```mermaid
-flowchart TD
- A[External knowledge sources] --> B[Autonomous discovery and screening]
- B --> C{Rights verification}
- C -->|Eligible| D[Structured full text]
- C -->|Restricted| E[Digest or metadata]
- D --> F[Editorial review]
- F --> G[Translation]
- G --> H[Independent fidelity review]
- H --> I{Deterministic publication gates}
- I -->|Pass| J[Publish]
- I -->|Hold| K[Human review]
- L[Budget and provider health] -.-> B
- L -.-> F
- L -.-> G
- L -.-> H
+flowchart LR
+  D[Discovery / 发现] --> S[Source and rights / 来源与授权]
+  S --> R[Editorial review / 编辑主审]
+  R --> F[Translation and fidelity / 翻译与保真]
+  F --> P[Publication gate / 出版闸门]
+  P --> L[Public collection / 公开馆藏]
+  P --> H[Hold for review / 暂存复核]
+  B[(Budget, task state and operations / 预算、任务与运营)] --- R
+  B --- F
 ```
 
-## Efficiency by design
+[Architecture and dependencies](docs/architecture.md) · [Migration inventory](docs/migration.csv) · [API reference](docs/api.md)
 
-Scheduled discovery, edge execution, staged filtering, budget-aware scheduling and failure isolation are designed to reduce redundant processing and unnecessary model calls. Public-release performance will be quantified through reproducible benchmarks.
-
-## Core design
-
-**Autonomous knowledge discovery**: continuously discover external academic resources and route candidates through topic screening, deduplication, full-text retrieval and rights verification.
-
-**Multi-model collaboration**: separate editorial judgment, translation and independent review, assigning explicit responsibilities to each model.
-
-**Deterministic governance**: models propose judgments; independent rules determine publication eligibility. Unknown rights or failed checks lead to restricted routes or human review.
-
-**Semantic fidelity**: validate paragraph units, citations and footnotes; semantic arbitration requires evidence traceable to the source.
-
-**Economic governance**: manage budgets in integer micro-units, combining reservations, releases, quotas and failure isolation to support sustained automation.
-
-**Operational observability**: support human intervention through stage status, reason classification and model health.
-
-## Quick start
-
-Node.js 20+, zero runtime dependencies, no API key required.
+## Run locally
 
 ```sh
-git clone https://github.com/2wt5yy6bwj-gif/aletheia-engine.git
-cd aletheia-engine
+npm ci
 npm test
-npm run demo
+npm run demo:engine
+npm run test:integration
 ```
 
-The offline example uses synthetic content and illustrative pricing; it neither calls models nor publishes online.
+The no-key demo runs existing workflow tests with simulated model responses. Local Mode supports your own model credentials. Production Mode uses Pages, Workers, D1 and Cron, with collection, paid execution and publication initially paused. [Deployment guide](docs/deployment.md)
 
-[Operations dashboard concept](examples/operations.html) — download and open locally; illustrative data.
+## Performance and reproduction
 
-## Explore the implementation
-
-- [Translation integrity](src/translation.mjs)
-- [Database metering](src/database-meter.mjs)
-- [Reference policy](src/reference-policy.mjs)
-- [Diagnostics](src/diagnostics.mjs)
+Run `npm run benchmark` to generate result summaries and raw CSV data for discovery, rights verification, deterministic fidelity, costs, circuits and legacy end-to-end publication. Results use synthetic cases and controls. [Benchmark protocol and limits](docs/benchmarks.md)
 
 ## Contribute
 
-[Contribution guide](CONTRIBUTING.md) · [MIT license](LICENSE)
-
-If these engineering patterns are useful for your own AI knowledge infrastructure, consider starring the project.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)

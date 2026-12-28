@@ -1,94 +1,48 @@
-<div align="center">
-
 # Aletheia Engine
 
 **自主知识发现与可信 AI 出版基础设施**
 
-自主性 × 可信性 × 经济性
+Autonomy × Trust × Economics
 
-[English](README.md) · [架构](docs/architecture.md) · [基准测试规范](docs/benchmarks.md)
+[English](README.md)
 
-</div>
+## 生产引擎
 
-如何让 AI 持续、自主、可信且低成本地完成知识发现与出版？
+Aletheia 起初为独立的哲学与精神分析阅读平台提供出版基础设施。引擎包含持久化的发现与去重、来源绑定的 JATS 解析、版权与受众分流、编辑审核、翻译和保真复核，以及确定性出版。
 
-Aletheia 源于独立的哲学与精神分析阅读平台，探索从外部知识主动发现、学术资源筛选、版权核验、多模型审核、跨语言翻译到自动出版的完整知识供应链。
+发布候选包含生产 Pages 和 Collector 模块、D1 迁移和自动化测试。独立运行使用空白数据和由部署者提供的账户配置。v0.1.0 的参考组件仍可通过 `src/` 使用。
 
-## 六层工程架构
-
-| 工程层 | 生产架构 | 工程实现状态 |
-|---|---|---|
-| 自主发现 | 定时采集、来源发现、主题筛选、候选去重、全文解析 | 已实现自主采集流程 |
-| 模型智能 | 多阶段编辑审核、翻译、独立复核与模型协同 | 已实现多阶段模型协同 |
-| 规则治理 | 版权准入、全文/导读/元数据分流、安全隔离、确定性出版闸门 | 已实现规则驱动治理 |
-| 内容保真 | 单元顺序、引用、脚注、术语与原文证据仲裁 | 已实现多层保真校验 |
-| 经济治理 | 微单位计费、预算预留与释放、配额、模型熔断 | 已实现精细化资源治理 |
-| 自动化运营 | 定时调度、状态追踪、异常分类、模型健康与人工干预 | 已实现自动化运营机制 |
-
-生产架构采用 DeepSeek、Groq、Cloudflare Workers AI 等服务，并结合 Workers、Pages、D1 与定时任务。公开仓库精选可复用组件，生产适配器、持久化编排和私有部署保持独立。
-
-## 知识生产流程
+## 架构
 
 ```mermaid
-flowchart TD
- A[外部知识源] --> B[自主发现与筛选]
- B --> C{版权核验}
- C -->|符合资格| D[结构化全文]
- C -->|受限| E[导读或元数据]
- D --> F[编辑审核]
- F --> G[翻译]
- G --> H[独立保真复核]
- H --> I{确定性出版闸门}
- I -->|通过| J[出版]
- I -->|暂缓| K[人工审核]
- L[预算与模型健康] -.-> B
- L -.-> F
- L -.-> G
- L -.-> H
+flowchart LR
+  D[Discovery / 发现] --> S[Source and rights / 来源与授权]
+  S --> R[Editorial review / 编辑主审]
+  R --> F[Translation and fidelity / 翻译与保真]
+  F --> P[Publication gate / 出版闸门]
+  P --> L[Public collection / 公开馆藏]
+  P --> H[Hold for review / 暂存复核]
+  B[(Budget, task state and operations / 预算、任务与运营)] --- R
+  B --- F
 ```
 
-## 高效率工程设计
+[架构与依赖](docs/architecture.zh-CN.md) · [迁移清单](docs/migration.csv) · [API 参考](docs/api.zh-CN.md)
 
-通过定时采集、边缘计算、分阶段筛选、预算感知调度与故障隔离，减少重复处理和无效模型调用，面向低成本持续运行设计。公开版本的具体性能将通过可复现基准测试量化。
-
-## 核心设计
-
-**自主知识发现**：持续发现外部学术资源，将候选内容交给主题筛选、去重、全文获取与版权核验流程。
-
-**多模型协同**：将编辑判断、翻译和独立复核分离，让模型各自承担明确职责。
-
-**确定性治理**：模型提出判断，独立规则决定出版资格；授权未知或检查失败时进入受限路线或人工复核。
-
-**语义保真**：校验段落单元、引用和脚注，语义仲裁要求回溯原文证据。
-
-**经济治理**：以整数微单位管理预算，结合资源预留、释放、配额及故障隔离，支持持续自动化。
-
-**运营可观测性**：通过阶段状态、原因分类与模型健康信息支持人工干预。
-
-## 快速运行
-
-Node.js 20+，零运行时依赖，无需 API Key。
+## 本地运行
 
 ```sh
-git clone https://github.com/2wt5yy6bwj-gif/aletheia-engine.git
-cd aletheia-engine
+npm ci
 npm test
-npm run demo
+npm run demo:engine
+npm run test:integration
 ```
 
-示例使用模拟内容与示意价格，不调用模型或在线出版。
+无密钥 Demo 使用模拟模型响应运行已有工作流测试。本地模式支持接入自有模型凭据。生产模式使用 Pages、Workers、D1 和 Cron，初始暂停采集、付费执行和自动出版。[部署指南](docs/deployment.zh-CN.md)
 
-[运营后台概念预览](examples/operations.html)（下载后在浏览器打开，模拟数据）。
+## 性能与复现
 
-## 源码入口
-
-- [翻译保真](src/translation.mjs)
-- [数据库计量](src/database-meter.mjs)
-- [参考治理规则](src/reference-policy.mjs)
-- [运营诊断](src/diagnostics.mjs)
+运行 `npm run benchmark` 可生成发现、版权核验、确定性保真、费用、熔断及历史链路端到端出版的摘要和原始 CSV。结果使用合成案例和对照组。[测试协议与局限](docs/benchmarks.zh-CN.md)
 
 ## 参与贡献
 
-[贡献指南](CONTRIBUTING.md) · [MIT 协议](LICENSE)
-
-如果这些工程设计对你的 AI 知识基础设施有价值，欢迎 Star。
+[贡献指南](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE) · [第三方许可说明](THIRD-PARTY-NOTICES.md)

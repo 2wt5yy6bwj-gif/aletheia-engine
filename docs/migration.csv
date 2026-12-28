@@ -1,0 +1,112 @@
+production_path,candidate_path,component,status,source_sha256,candidate_lines
+deploy/pages/admin-content.js,deploy/pages/admin-content.js,bound editorial operations and conflict handling,byte-identical,544e4488355421a585b6babc8d3c5300aa0a302d45cea2d597d8a5f8c642c4c4,193
+deploy/pages/auto-publication.js,deploy/pages/auto-publication.js,"model accounting, fidelity, circuit and publication",adapted,db28cf40f92a343612adbe6931d297943b08d5c1ed613168ffc59dbf3a6a69af,915
+deploy/pages/build-library-cron.mjs,deploy/pages/build-library-cron.mjs,production scheduled worker entry,byte-identical,39842957ae916aab8c5f8534b2991d4735cf75b3b5b485832b8968c51e95d460,80
+deploy/pages/club-migration.js,deploy/pages/club-migration.js,member data migration and permission controls,byte-identical,1f5f6389f01feded22f0f9cbee584380c9f9e983d51ef187a614b0d42c4ba1d9,87
+deploy/pages/club-security.js,deploy/pages/club-security.js,"generalized identity, privacy and Cloudflare Access",adapted,1431af53885c83a9a10d447470546ecfb09fa782524e0cc5c3c5db8218e98bb2,168
+deploy/pages/collector-budget.js,deploy/pages/collector-budget.js,D1 metering and scheduler limits,byte-identical,830d1c72e0e5ec539068fdec2093ead0929f27d9aea843dc12d927fc3623d148,176
+deploy/pages/curation.js,deploy/pages/curation.js,"acquisition, JATS, model routing, review, quota and ledger",byte-identical,0d7fda9ef2d74db3e1ed08deb48be6547f05d1290c579e80a0c7655d5488ecc5,1808
+deploy/pages/discovery.js,deploy/pages/discovery.js,"fixed and active discovery, deduplication and leased scheduling",byte-identical,e7c1ab0286d26ff57aa329ee2cf67ab05757d828e121ccef4d29d08364499ef9,1372
+deploy/pages/legacy-batch-api.js,deploy/pages/legacy-batch-api.js,authenticated historical-translation worker API,byte-identical,8e86343d9dfdd8c88a7c185d7ea07135079ea0a8fd28acb87f80afaf7dd86a87,134
+deploy/pages/legacy-translation.js,deploy/pages/legacy-translation.js,historical translation workflow and recovery,byte-identical,9fd8df0b5a68d21163f90a5471ae4239e0243055468a0b33b4362df94c004b22,397
+deploy/pages/library.js,deploy/pages/library.js,"catalog, edition metadata and editorial operations",byte-identical,647f2863278ff663538807956937222f1927b85bea14606900f7e463fc9ab7b5,922
+deploy/pages/migrations/0000-core-library-curation.sql,deploy/pages/migrations/0000-core-library-curation.sql,core D1 migration chain,byte-identical,d8c4d34d59c7f41dbc29bc48bcf22362ff3b0ca081f1c5703a51de0c16045faf,62
+deploy/pages/migrations/001-member-profile.sql,deploy/pages/migrations/001-member-profile.sql,core D1 migration chain,byte-identical,36e76193bbf76354b1dd637c5419d86e698c04a68446524cb69949733e8b5d14,40
+deploy/pages/migrations/002-article-history.sql,deploy/pages/migrations/002-article-history.sql,core D1 migration chain,byte-identical,b7a026ea3254aaf10bb040d826d56938dfde724e51ef40cff145642c2c7800b1,30
+deploy/pages/migrations/003-curation-quality.sql,deploy/pages/migrations/003-curation-quality.sql,core D1 migration chain,byte-identical,96c98df83a06e715c85f83ce8e94d10f5b5017cdf3d6bc56f694e42ce9fa7f21,13
+deploy/pages/migrations/004-catalog-index.sql,deploy/pages/migrations/004-catalog-index.sql,core D1 migration chain,byte-identical,f7a58bc4912a6b15733ffe3589c34fb1bcd9504c27f68decf255ceef86058abd,4
+deploy/pages/migrations/005-literature-discovery.sql,deploy/pages/migrations/005-literature-discovery.sql,core D1 migration chain,byte-identical,5ba9aab43904462e3a69eecd38d59afa9e98ed5e1ff33899b52415326a12410b,25
+deploy/pages/migrations/006-originals-audit.sql,deploy/pages/migrations/006-originals-audit.sql,core D1 migration chain,byte-identical,b5c29dad972fb8e0b39f6234f0fdff90a6f60058269ca8778b99db601548b454,6
+deploy/pages/migrations/007-auto-publication.sql,deploy/pages/migrations/007-auto-publication.sql,core D1 migration chain,byte-identical,3e5daf0cf4b54600e2201902fd94e1afadc41a1a05ea71d389c9f1558ce94ff4,30
+deploy/pages/migrations/008-stability-checkpoints.sql,deploy/pages/migrations/008-stability-checkpoints.sql,core D1 migration chain,byte-identical,8dd6cd98ab063378874038f10f238b5eed2c595d5db9731fe219ee76884bd4d3,11
+deploy/pages/migrations/009-ai-pipeline-v2.sql,deploy/pages/migrations/009-ai-pipeline-v2.sql,core D1 migration chain,byte-identical,14c79f7dff07e4380cb50065ef78db5128a79a98a0f4b9c978ee992b545e6982,93
+deploy/pages/migrations/010-ai-v2-budget-boundary.sql,deploy/pages/migrations/010-ai-v2-budget-boundary.sql,core D1 migration chain,byte-identical,e1a43681c851e78f68380c10a458700544b432e6544d65c0239be5c266287bf1,6
+deploy/pages/migrations/012-ai-review-checkpoints.sql,deploy/pages/migrations/012-ai-review-checkpoints.sql,core D1 migration chain,byte-identical,4b9c53e900c9536faa33fefdd2e3cea03f24608c018b9ab0b54d8ad6186ec835,11
+deploy/pages/migrations/013-source-round-robin.sql,deploy/pages/migrations/013-source-round-robin.sql,core D1 migration chain,byte-identical,e776abbcafc97514c91e34e7026c1c21fcbb64070fc603ec48625c315684a4bc,88
+deploy/pages/migrations/014-classic-editions.sql,deploy/pages/migrations/014-classic-editions.sql,core D1 migration chain,byte-identical,1fd8a7106324e68f49d3b8ab09915c561b2bbb255042a239c92b99dd2f1ff337,7
+deploy/pages/migrations/015-ai-operations.sql,deploy/pages/migrations/015-ai-operations.sql,core D1 migration chain,byte-identical,8522a2affc17ea52fc049df27eda7253e41d8558c9a04c1124d6fb03855834c1,19
+deploy/pages/migrations/016-collector-status.sql,deploy/pages/migrations/016-collector-status.sql,core D1 migration chain,byte-identical,8d5768cd559d9e81dba8c9621f744edfff34409350363f00e8a83c67060dc077,5
+deploy/pages/migrations/017-legacy-translation.sql,deploy/pages/migrations/017-legacy-translation.sql,core D1 migration chain,byte-identical,965ecfc6b93b5196187238ad0da171e809227f42f60dcdf04b1a02f007ffa719,34
+deploy/pages/migrations/018-legacy-publication-receipts.sql,deploy/pages/migrations/018-legacy-publication-receipts.sql,core D1 migration chain,byte-identical,d78563cadfe74509561ae558cfa9bffdc395971ac6d33482eace44349ffe4b6d,13
+deploy/pages/migrations/020-publication-monitor.sql,deploy/pages/migrations/020-publication-monitor.sql,core D1 migration chain,byte-identical,e1cfed0fd114bf45d70a3ef907a8999a86d8aae0f892431564e3814fcc948d59,3
+deploy/pages/migrations/021-publication-throughput.sql,deploy/pages/migrations/021-publication-throughput.sql,core D1 migration chain,byte-identical,2c3d8278e371f59e21d6c51f7cb2273c0ccc0c7a73b4921b573470ff7ec8f25c,6
+deploy/pages/migrations/022-unified-legacy-budget-batch.sql,deploy/pages/migrations/022-unified-legacy-budget-batch.sql,core D1 migration chain,byte-identical,48547308b80dd1c775dc585adbcdbe8c3c3b30b6acfe071369b5bfd61d66be73,11
+deploy/pages/migrations/023-unified-monthly-budget.sql,deploy/pages/migrations/023-unified-monthly-budget.sql,core D1 migration chain,byte-identical,ca7af2f9f8b8d85684a38e2ebe9a0404511eb0055a8b84305e2a2a610f57ec74,7
+deploy/pages/migrations/024-intake-funnel.sql,deploy/pages/migrations/024-intake-funnel.sql,core D1 migration chain,byte-identical,e1630f2398508ff615d073cf6737089faa9193d6d83dc452c4888a1ea06e2c30,57
+deploy/pages/migrations/025-dual-discovery.sql,deploy/pages/migrations/025-dual-discovery.sql,core D1 migration chain,byte-identical,b0c74b40be7113e5c4d9a902f5a5edc44851f8bec29cf56a247105c16bc4ba3a,7
+deploy/pages/migrations/026-research-sources.sql,deploy/pages/migrations/026-research-sources.sql,core D1 migration chain,byte-identical,3e4b516b3aed539280483de8654155923a595275b633c42823dadd86ff5c4ae1,9
+deploy/pages/migrations/027-research-memory.sql,deploy/pages/migrations/027-research-memory.sql,core D1 migration chain,byte-identical,cb334d7fc4c9564410fb572ab68c738fdb5bacfa17885f3e4dd29facd6d26c9e,10
+deploy/pages/migrations/099-member-permissions.sql,deploy/pages/migrations/099-member-permissions.sql,core D1 migration chain,byte-identical,1c1e465bfbf60446201405cc6a95ecee2d7c575d609150fe12d129690eef5fce,40
+deploy/pages/migrations/100-member-notes.sql,deploy/pages/migrations/100-member-notes.sql,core D1 migration chain,byte-identical,cd0aba7932e4564dbcf31084303f3c82bc5623bfc8fdfccb353f87261ee5e53b,11
+deploy/pages/migrations/101-member-reading-history.sql,deploy/pages/migrations/101-member-reading-history.sql,core D1 migration chain,byte-identical,94ddf7db862d527c365d09a515bd7abd09f90fd4c7d753d8e26eae49e7e931b3,14
+deploy/pages/migrations/102-salon-settings.sql,deploy/pages/migrations/102-salon-settings.sql,core D1 migration chain,byte-identical,0800ab5335c62d619bd6d455fb71090c027b482ffcbc9a0aeee601ee0af75ec5,11
+deploy/pages/migrations/103-salon-turn-outcomes.sql,deploy/pages/migrations/103-salon-turn-outcomes.sql,core D1 migration chain,byte-identical,6848adf23482c589f320336bdfdcf5d4c27ba1412d3582dbc081709aed56e3a7,9
+deploy/pages/migrations/104-discovery-slots.sql,deploy/pages/migrations/104-discovery-slots.sql,core D1 migration chain,byte-identical,b0b4079d13b347d79761cc9aae08a23ada59afed63dce0ac32d02b9dacfe4a9e,4
+deploy/pages/migrations/105-fixed-publisher-sources.sql,deploy/pages/migrations/105-fixed-publisher-sources.sql,core D1 migration chain,byte-identical,7f84f18b1c98ae0b94b77e33715a66362e5081b1304b8e5e72b5213c37b28583,55
+deploy/pages/profile.js,deploy/pages/profile.js,member profile and access routes,byte-identical,cb23def435f02737ae1ce98d7d0ad2a532049861743d5090ae620af5fe9c8184,355
+deploy/pages/public-domain.js,deploy/pages/public-domain.js,public-domain provenance and classic translation handoff,byte-identical,33e8afdf3ccbcaa649e7f88bf710c14bc48aff81d84ba613235cf2bc898dc627,448
+deploy/pages/publication-monitor.js,deploy/pages/publication-monitor.js,"publication diagnostics, audit and intervention",byte-identical,da7852bd8bee66bd6784d6de1320d8f2f6b9b48ba030c1f6b8ed7f953730593c,704
+deploy/pages/quality.js,deploy/pages/quality.js,"quality, terminology and fidelity rules",byte-identical,074bb26dd27077be94e484a1c2a9d78162292137c7cdcaf1992ef26acb0e2f62,405
+deploy/pages/task-cutover/core-control-fence.sql,deploy/pages/task-cutover/core-control-fence.sql,optional D1 cutover and rollback SQL,byte-identical,35705d54fc22945234ca6bbb77bf469ced213830553d6a1b0766b497e8ee8b88,17
+deploy/pages/task-cutover/core-control-unfence.sql,deploy/pages/task-cutover/core-control-unfence.sql,optional D1 cutover and rollback SQL,byte-identical,c5b4a2fbe09e315569654c098189885086546f8fd108d6d916d3e8c2e26ca730,6
+deploy/pages/task-cutover/core-legacy-fence.sql,deploy/pages/task-cutover/core-legacy-fence.sql,optional D1 cutover and rollback SQL,byte-identical,0722f76add364dc58ca74fef4993e6530dcee43af37cfb67b38eb4df1f855411,3
+deploy/pages/task-cutover/core-legacy-unfence.sql,deploy/pages/task-cutover/core-legacy-unfence.sql,optional D1 cutover and rollback SQL,byte-identical,583d387594fc0554fe24859a180698d22cebc676dd95f1d88a6cd608e363cb4b,3
+deploy/pages/task-cutover/preview-budget-fence.sql,deploy/pages/task-cutover/preview-budget-fence.sql,optional D1 cutover and rollback SQL,byte-identical,19f121eee7df0ed477275a71a57978382c11032c6a92d7c8d26f65da51d47ea6,3
+deploy/pages/task-cutover/preview-budget-unfence.sql,deploy/pages/task-cutover/preview-budget-unfence.sql,optional D1 cutover and rollback SQL,byte-identical,daa2edbc97a3bae06e8e06616ab67ee20eea709cc69b762a5802623f52dfaf23,2
+deploy/pages/task-cutover/rollback-monthly-budget-20.sql,deploy/pages/task-cutover/rollback-monthly-budget-20.sql,optional D1 cutover and rollback SQL,byte-identical,be7f2009002de9b2082a2244c40ee0a72fbd09f0384c5f5c6abfb7a49d527fd8,7
+deploy/pages/task-migrations/000-legacy-baseline.sql,deploy/pages/task-migrations/000-legacy-baseline.sql,task D1 migration chain,byte-identical,c90aa6d363aa04d8b898caffcd6c2c6940585b05edf75ac83b494bc56db220ab,34
+deploy/pages/task-migrations/001-control.sql,deploy/pages/task-migrations/001-control.sql,task D1 migration chain,byte-identical,b5bbee39eaea512bd7453717731c1e2d248c51eaa5bf5e0d3e2286fe07b4c016,10
+deploy/pages/task-migrations/002-legacy-outbox.sql,deploy/pages/task-migrations/002-legacy-outbox.sql,task D1 migration chain,byte-identical,8748f7b1976f63ce7514dcb5309fc58e2bfefab11550c0a6d00015c39121f266,20
+deploy/pages/vendor/saxes.LICENSE,deploy/pages/vendor/saxes.LICENSE,third-party XML parser and notices,byte-identical,0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e,64
+deploy/pages/vendor/saxes.js,deploy/pages/vendor/saxes.js,third-party XML parser and notices,byte-identical,7fe128c0b5cfe94a230a80acb6b1a62411e60d26c48857139fb9224f84400dab,1944
+deploy/pages/vendor/xmlchars.LICENSE,deploy/pages/vendor/xmlchars.LICENSE,third-party XML parser and notices,byte-identical,45d196313c2647d313cc65ca9b093d2d6974b64d35ee7346f2c60c9d518dff2c,18
+deploy/pages/worker-modules.mjs,deploy/pages/worker-modules.mjs,shared production bundle composition,byte-identical,e20b1fe96669159915846166971aa006192fad42012c7ac80085548caeafd225,26
+deploy/pages/worker.js,deploy/pages/worker.js,"Pages entry, authentication, database and API wiring",adapted,d1bdc21ca857a006a8c3fc264827eec5ef1415bc507ef8071eac4d56fc6683b8,1032
+public/assets/account-theme.js,public/assets/account-theme.js,shared renderer and editorial operations assets,byte-identical,a510437269fc693f29e416df542b0c09409f3251a89ea4c40fd1cc3424ff1627,21
+public/assets/admin-content.js,public/assets/admin-content.js,shared renderer and editorial operations assets,byte-identical,6c1c732bdb0f30bd9f547825ed937bda21eaedff01bafc15cd6c37f694f6442b,79
+public/assets/admin-overview.js,public/assets/admin-overview.js,shared renderer and editorial operations assets,byte-identical,ea9d075ca30096af5a95f6a9a6495ebc210295605fd7ba1279ae14f02cee6326,61
+public/assets/admin-workspaces.css,public/assets/admin-workspaces.css,shared renderer and editorial operations assets,byte-identical,495b2e8e0e003649d17f886745416e74a87b4d60bdd85316a9236c5641040780,176
+public/assets/admin-workspaces.js,public/assets/admin-workspaces.js,shared renderer and editorial operations assets,byte-identical,dc6231b010159d532e56d522a0d176534ba97d52037936504004a0baee79e777,361
+public/assets/club-migration-studio.js,public/assets/club-migration-studio.js,shared renderer and editorial operations assets,byte-identical,74883cc25e4e21bc11de06c9b0debd25fb020bc15f498f28db35c342b72f34a9,22
+public/assets/content.css,public/assets/content.css,shared renderer and editorial operations assets,byte-identical,3437bf8665b89c2f097aa9eb5f1acd5240cd9b702cb2dc05686e295d88ca12d8,265
+public/assets/content.js,public/assets/content.js,shared renderer and editorial operations assets,byte-identical,86e46129d45a7cdd4c6b0b535da37a98485f7b993de16d78f1f12ef2f06af2be,224
+public/assets/legacy-translation-studio.js,public/assets/legacy-translation-studio.js,shared renderer and editorial operations assets,byte-identical,ea75694a9e56fbcd61a244d3f65f959a2b6cb791fce9f4f2dc5dab65b723a22d,44
+public/assets/library-studio.js,public/assets/library-studio.js,shared renderer and editorial operations assets,byte-identical,0d56cac8cfca9577583e7c56c8ea1b980e30fcd8a41523c2dfb27c2d1b47ce7c,49
+public/assets/library.css,public/assets/library.css,shared renderer and editorial operations assets,byte-identical,c7e743f89042fae8011112566f07a04e1506de535d5daab9cea7a0eb7df5a395,14
+public/assets/material.css,public/assets/material.css,shared renderer and editorial operations assets,byte-identical,cc8fe33eb7d7fe2b5d089bbeeb84bbc4f1b776e8088e3ebaceda77916a5eed4b,116
+public/assets/mobile.css,public/assets/mobile.css,shared renderer and editorial operations assets,byte-identical,c009287541efc6f9c165f72fae836d1107e7f11e453e42f6174dc887c558c80a,683
+public/assets/owner-login.js,public/assets/owner-login.js,shared renderer and editorial operations assets,byte-identical,fd940d3c16d84839b18f714e8712101342a3759630903761eff64c1e7b482cc7,13
+public/assets/publication-monitor.js,public/assets/publication-monitor.js,shared renderer and editorial operations assets,byte-identical,1f8d862e104de06c4fa8910bf0e89ffaf10d1a5359e78035451729ef10ca466e,216
+public/assets/studio.css,public/assets/studio.css,shared renderer and editorial operations assets,byte-identical,0c35fea99752b7ecc26c32f1e178dad6280dcba4e2b7d340e9ee87d0f58ad0cf,102
+public/assets/studio.js,public/assets/studio.js,shared renderer and editorial operations assets,byte-identical,62b2627f28587abcca8d149f4bee3b1d4e51c3b564f7db8c0697b75fbcf7a0b6,574
+public/studio.html,public/studio.html,shared renderer and editorial operations assets,adapted,9bf84d0fd5dd9d52017d2158fe6165cbd063df1c87f0b1d9fe082c0cbd1f2e7f,154
+tests/active-discovery.test.mjs,tests/active-discovery.test.mjs,production regression and integration tests,byte-identical,3cf8e1fde7cae77232245f5e5338b5dad98023f2273172f6a23225b3a3099430,354
+tests/audience.test.mjs,tests/audience.test.mjs,production regression and integration tests,byte-identical,b70471ccad4e45e4aab7d5efe73d62ad57e69c513abd5b5301ad38934bb72bbf,108
+tests/auto-publication.test.mjs,tests/auto-publication.test.mjs,production regression and integration tests,byte-identical,668004293d3c3cea3d7276946d24f28e05463a7f6f6a054846c5c49386a98b96,323
+tests/borderline-review.test.mjs,tests/borderline-review.test.mjs,production regression and integration tests,byte-identical,14538f8b5b00e5aa8a2fc5fdc7a8c543f516ab895ea22edca4d7c3605f223d07,122
+tests/classic.test.mjs,tests/classic.test.mjs,production regression and integration tests,byte-identical,c48fb7f128a3be450f5590e6ab8ba5f5cbc96db23753d644d4c073b38105739d,53
+tests/collector-budget.test.mjs,tests/collector-budget.test.mjs,production regression and integration tests,byte-identical,25416f83be47f147317ca60b768ee2c23e859ac7aa215831506cff2edee8d833,131
+tests/collector-p0-repair.test.mjs,tests/collector-p0-repair.test.mjs,production regression and integration tests,byte-identical,b5103a2a21a86975d70694f0c02649ce0a238e9b3e8d486d5c5c6e1afd4835bc,156
+tests/content-phase3.test.mjs,tests/content-phase3.integration.mjs,production regression and integration tests,byte-identical,19a0e716dc175a1d0e5f2b94eee9571ce35d711f6a82c36c300df106e570fa6a,93
+tests/curation.test.mjs,tests/curation.test.mjs,production regression and integration tests,byte-identical,2c2bddcfc3e4447017a8eeef48cb47940db8806e38bf07a39365cd91511419bc,395
+tests/d1-migrations.test.mjs,tests/d1-migrations.test.mjs,production regression and integration tests,adapted,7362cfadb0743e50fbe50a93fb0065ef7c41900089f2f778d1e7386d50ed4d60,101
+tests/discovery.test.mjs,tests/discovery.test.mjs,production regression and integration tests,byte-identical,6d4be5c4600465e54575955e9b75c37d11b20b32df1c6f21639ca18480fc11d2,132
+tests/dual-track.test.mjs,tests/dual-track.test.mjs,production regression and integration tests,byte-identical,1ef10b228248e470f965896668e3e5bcb3a031fd19a125618bb641763d92b356,54
+tests/editorial-request-size.test.mjs,tests/editorial-request-size.test.mjs,production regression and integration tests,byte-identical,d011321383f954f577e9cfbbcd219060a44acd560afb202448ea9a14a2cca6da,148
+tests/fidelity-pro.test.mjs,tests/fidelity-pro.test.mjs,production regression and integration tests,byte-identical,e5a22da55c135cf511346586b39debe7cc97c9de4881b3621d5c4e597a9c26d5,169
+tests/fixed-publisher-sources.test.mjs,tests/fixed-publisher-sources.test.mjs,production regression and integration tests,byte-identical,70f289d1318728159eedea10f3a835e55d3920c83aa6a0e15954d15cdc3565c7,70
+tests/legacy-batch-api.test.mjs,tests/legacy-batch-api.test.mjs,production regression and integration tests,byte-identical,abd9aeb045bac8dad9f3b80afd746715f278c1fe8f510d26b139a9f2552865dc,178
+tests/legacy-batch-proxy.test.mjs,tests/legacy-batch-proxy.test.mjs,production regression and integration tests,adapted,cf581a1bf598403c75019c045cdda63882f5252044a3f36ff5b06f39924d15aa,25
+tests/legacy-cross-db.test.mjs,tests/legacy-cross-db.test.mjs,production regression and integration tests,adapted,527f5927d8a88b9bc2d73b5d54e44f37ed25e9026448af1e8cde3169fd54196d,574
+tests/legacy-translation.test.mjs,tests/legacy-translation.test.mjs,production regression and integration tests,byte-identical,39caeaa9daa09cec69e177c7155b365bcc2adb221401b759804ea496e364e631,58
+tests/multisource.test.mjs,tests/multisource.test.mjs,production regression and integration tests,byte-identical,ba8a7530551380e283c10d7f266bb6263b45affc7ab2ca29ca3ec8c3641071e6,333
+tests/operations.test.mjs,tests/operations.test.mjs,production regression and integration tests,adapted,82f790455e0b8659008cccbb8ffc5f8b50a0120b6985f384b0a40eeb36ea2111,180
+tests/polling-capacity.test.mjs,tests/polling-capacity.test.mjs,production regression and integration tests,byte-identical,f92f9653023845f18f1ca016bbabadf9e6ca438ec0109e724afb0d316cad171f,89
+tests/public-domain.test.mjs,tests/public-domain.test.mjs,production regression and integration tests,byte-identical,4bfb57be9cd1df6a0ac7f496b58161b377d4587d60e865b481cd29cc44d10a76,113
+tests/publication-monitor.test.mjs,tests/publication-monitor.test.mjs,production regression and integration tests,byte-identical,061e1651503dd39f6adcd93b65fcdcb7532cff622961dadb0938fc2bb605d739,299
+tests/red-fallback.test.mjs,tests/red-fallback.test.mjs,production regression and integration tests,adapted,78dd873192c42541f8b97fe005b87d246989dc4cb1fdd6309203ce8d6d68f435,266
+tests/reliability.test.mjs,tests/reliability.test.mjs,production regression and integration tests,byte-identical,210f5392cb85a821c464dd45a6ff650b009dbc713c021d6aa554bb0a775976a0,64
+tests/review-pool.test.mjs,tests/review-pool.test.mjs,production regression and integration tests,byte-identical,a584b39b6654d64eb7a9ff4232eac6a963247158533f0eed443ceca36fa3497d,89
+tests/round-robin.test.mjs,tests/round-robin.test.mjs,production regression and integration tests,byte-identical,01e08ddd43f328b1279e482dc1fa064aa9e6cc6e5e491c9d747dc372ca054ad6,69
+tests/semantic-classic.test.mjs,tests/semantic-classic.test.mjs,production regression and integration tests,byte-identical,daf923904af1f21d95d2ee1b6b2414ad1be9b5c6209e0d9f2d37fec7b8f570df,77
+tests/stability-request.test.mjs,tests/stability-request.test.mjs,production regression and integration tests,byte-identical,a6ad0f9d390c429f077561932705d3bb3375a4b2977d684d088a3d30b8675b52,14

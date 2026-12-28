@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS ai_v2_discovery_slots(
+ observed INTEGER PRIMARY KEY, track TEXT NOT NULL, polls INTEGER NOT NULL,
+ failures INTEGER NOT NULL, reason TEXT NOT NULL
+);
